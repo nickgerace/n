@@ -24,7 +24,7 @@ echo "landed:"
 jj bookmark list -T bl_landed
 """]
 push-active = ["git", "push", "-r", "active() & ~conflicts() & ~divergent()"]
-rebase-all = ["rebase", "-b", "active() | trunk_working_copies()", "-o", "trunk()"]
+rebase-all = ["rebase", "-b", "active() ~ (trunk_working_copies() & empty())", "-o", "trunk()"]
 stack = ["log", "-r", "@ | trunk()..@ | trunk()"]
 
 [template-aliases]
