@@ -16,15 +16,34 @@ diff-args = ["--color=always", "--display=side-by-side", "--width=$width", "--so
 [aliases]
 a = ["abandon"]
 active = ["log", "-r", "active()"]
-bl = ["bookmark", "list", "-T", """
-if(!remote && normal_target && !normal_target.contained_in("trunk()"),
-  name ++ " --> " ++ normal_target.change_id().shortest() ++ " --> " ++
-  normal_target.description().first_line() ++ "\\n"
-)
+bl = ["util", "exec", "--", "sh", "-c", """
+echo "open:"
+jj bookmark list -T bl_open
+echo
+echo "landed:"
+jj bookmark list -T bl_landed
 """]
 push-active = ["git", "push", "-r", "active() & ~conflicts() & ~divergent()"]
 rebase-all = ["rebase", "-b", "active() | trunk_working_copies()", "-o", "trunk()"]
 stack = ["log", "-r", "@ | trunk()..@ | trunk()"]
+
+[template-aliases]
+bl_line = '''
+name ++ " --> " ++ normal_target.change_id().shortest() ++ " --> " ++
+normal_target.description().first_line() ++ "\n"
+'''
+bl_open = '''
+if(!remote && normal_target && !normal_target.contained_in("::trunk()"),
+  bl_line
+)
+'''
+bl_landed = '''
+if(!remote && normal_target
+  && normal_target.contained_in("::trunk()")
+  && !normal_target.contained_in("trunk()"),
+  bl_line
+)
+'''
 
 [templates]
 git_push_bookmark = '''
