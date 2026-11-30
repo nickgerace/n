@@ -32,7 +32,7 @@ stack = ["log", "-r", "@ | trunk()..@ | trunk()"]
 
 [template-aliases]
 bl_line = '''
-"  " ++ name ++ " --> " ++ normal_target.change_id().shortest() ++ " --> " ++
+"  " ++ name ++ " --> " ++ normal_target.change_id().shortest(8) ++ " --> " ++
 normal_target.description().first_line() ++ "\n"
 '''
 bl_open = '''
