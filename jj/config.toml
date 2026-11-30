@@ -19,11 +19,15 @@ active = ["log", "-r", "active()"]
 bl = ["util", "exec", "--", "sh", "-c", """
 open=$(jj bookmark list -T bl_open) || exit "$?"
 if [ -n "$open" ]; then
-  printf 'open:\\n%s\\n' "$open"
+  printf 'open\\n%s\\n' "$open"
+fi
+trunk=$(jj bookmark list -T bl_trunk) || exit "$?"
+if [ -n "$trunk" ]; then
+  printf 'trunk()\\n%s\\n' "$trunk"
 fi
 landed=$(jj bookmark list -T bl_landed) || exit "$?"
 if [ -n "$landed" ]; then
-  printf 'landed:\\n%s\\n' "$landed"
+  printf 'landed\\n%s\\n' "$landed"
 fi
 """]
 push-active = ["git", "push", "-r", "active() & ~conflicts() & ~divergent()"]
@@ -37,6 +41,11 @@ normal_target.description().first_line() ++ "\n"
 '''
 bl_open = '''
 if(!remote && normal_target && !normal_target.contained_in("::trunk()"),
+  bl_line
+)
+'''
+bl_trunk = '''
+if(!remote && normal_target && normal_target.contained_in("trunk()"),
   bl_line
 )
 '''
