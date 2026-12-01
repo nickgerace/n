@@ -31,6 +31,12 @@ if [ -n "$landed" ]; then
 fi
 """]
 push-active = ["git", "push", "-r", "active() & ~conflicts() & ~divergent()"]
+new-all = ["util", "exec", "--", "sh", "-c", """
+for workspace in $(jj workspace list -T 'root.absolute() ++ " "'); do
+  echo "$workspace"
+  jj -R "$workspace" new 'trunk()'
+done
+"""]
 rebase-all = ["rebase", "-b", "active() ~ (trunk_working_copies() & empty())", "-o", "trunk()"]
 stack = ["log", "-r", "@ | trunk()..@ | trunk()"]
 
