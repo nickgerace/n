@@ -72,14 +72,6 @@ function jj-email-update-repo {
   jj config set --repo user.email "$1" && jj metaedit --update-author
 }
 
-function jj-show-trunk {
-  if (( $# > 1 )) || [[ "${1:-25}" != <-> ]]; then
-    print -u2 'usage: jj-show-trunk [count]'
-    return 2
-  fi
-  jj log -r "ancestors(trunk(), ${1:-25})"
-}
-
 function jj-rebase {
   if (( $# != 2 )); then
     print -u2 'usage: jj-rebase <branch> <main>'

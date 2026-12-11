@@ -38,6 +38,20 @@ for workspace in $(jj workspace list -T 'root.absolute() ++ " "'); do
 done
 """]
 rebase-all = ["rebase", "-b", "active() ~ (trunk_working_copies() & empty())", "-o", "trunk()"]
+show-trunk = ["util", "exec", "--", "sh", "-c", """
+if [ "$#" -gt 1 ]; then
+  printf '%s\\n' 'usage: jj show-trunk [count]' >&2
+  exit 2
+fi
+count=${1:-25}
+case "$count" in
+  ''|*[!0-9]*)
+    printf '%s\\n' 'usage: jj show-trunk [count]' >&2
+    exit 2
+    ;;
+esac
+jj -R "$JJ_WORKSPACE_ROOT" log -r "ancestors(trunk(), $count)"
+""", "jj show-trunk"]
 stack = ["log", "-r", "@ | trunk()..@ | trunk()"]
 
 [template-aliases]
