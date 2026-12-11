@@ -1,6 +1,5 @@
 {
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Bash(kubectl api-resources *)",
       "Bash(kubectl api-versions *)",
@@ -102,20 +101,8 @@
       "Bash(kubectl uncordon *)",
       "Bash(tofu apply)",
       "Bash(tofu apply *)"
-    ]
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$HOME/src/n/claude/hooks/jj-session-name.sh\""
-          }
-        ]
-      }
-    ]
+    ],
+    "defaultMode": "auto"
   },
   "enableAllProjectMcpServers": true,
   "enabledPlugins": {
