@@ -30,6 +30,8 @@ if [ -n "$landed" ]; then
   printf 'landed\\n%s\\n' "$landed"
 fi
 """]
+hd = ["util", "exec", "--", "hunk", "diff", "--theme", "rose-pine-dawn"]
+hs = ["util", "exec", "--", "hunk", "show", "--theme", "rose-pine-dawn"]
 push-active = ["git", "push", "-r", "active() & ~conflicts() & ~divergent()"]
 new-all = ["util", "exec", "--", "sh", "-c", """
 for workspace in $(jj workspace list -T 'root.absolute() ++ " "'); do
@@ -79,5 +81,5 @@ if(!remote && normal_target
 
 [templates]
 git_push_bookmark = '''
-"ng/" ++ change_id.short().substr(0, 3)
+"nick/" ++ change_id.short().substr(0, 3)
 '''
