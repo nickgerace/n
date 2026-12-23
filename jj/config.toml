@@ -39,6 +39,7 @@ for workspace in $(jj workspace list -T 'root.absolute() ++ " "'); do
   jj -R "$workspace" new 'trunk()'
 done
 """]
+nt = ["new", "trunk()"]
 rebase-all = ["rebase", "-b", "active() ~ (trunk_working_copies() & empty())", "-o", "trunk()"]
 show-trunk = ["util", "exec", "--", "sh", "-c", """
 if [ "$#" -gt 1 ]; then
