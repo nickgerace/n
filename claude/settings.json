@@ -54,7 +54,6 @@
       "Bash(gh pr unlock *)",
       "Bash(gh pr update-branch *)",
       "Bash(git *)",
-      "Bash(jj git fetch *)",
       "Bash(jj git push *)",
       "Bash(kubectl annotate *)",
       "Bash(kubectl apply *)",
