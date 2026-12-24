@@ -6,6 +6,12 @@ email = "nickagerace@gmail.com"
 editor = "hx"
 diff-formatter = "difft"
 
+[[--scope]]
+--when.commands = ["diff"]
+[--scope.ui]
+diff-formatter = ":git"
+pager = ["hunk", "pager", "--theme", "rose-pine-dawn"]
+
 [merge-tools.difft]
 diff-args = ["--color=always", "--display=side-by-side", "--width=$width", "--sort-paths", "$left", "$right"]
 
