@@ -10,6 +10,8 @@ Interactive, checkbox-style multiple choice is best for that.
 
 - Look for good and _idiomatic_ patterns
 - Review the entire change, not a sample of it
+- Compare the change with the request or spec. Check for missing behavior and unintended changes outside the requested scope
+- Trace affected workflows through the code and tests. Check whether the tests would catch a plausible regression
 - Do not make any modifications
 - Report actionable findings. Explain the consequence and suggest a fix when it is clear. Multiple options are welcome, especially idiomatic ones.
 - Keep findings concise. Group related issues and skip minor style preferences that do not improve the change.
@@ -32,6 +34,9 @@ This mode means that, on top of the baseline, you have a rigorous focus on the f
 - edge case handling
 
 ## Adversarial Reviewer Mode
+
+When independent review is requested and available, give reviewers the original requirements and diff before sharing your conclusions.
+Prefer different models where available and verify each finding against the code before reporting it.
 
 When explicitly told, run in this reviewer mode.
 This mode means that, on top of the baseline, you have a rigorous focus on the following:

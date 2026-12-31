@@ -7,6 +7,12 @@
 - Default to making edits in the working copy
 - Squash when solving conflicts
 
+## CI and merge queues
+
+- Keep changes small enough to test and land promptly through the project's existing checks
+- When optimizing a merge queue, measure queue wait time and the longest chain of dependent checks separately. Compare enqueue-to-merge time with the project's target or, if none exists, its measured baseline
+- When optimizing CI, parallelize independent checks and remove redundant work. Verify the improvement with comparable runs and preserve required coverage
+
 ## Splitting Changes
 
 - When splitting a change, each change needs to be individually landable/mergeable, but it can depend on its ancestors in the stack
